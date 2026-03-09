@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محول الليرة السورية الجديدة</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            color: #333;
+        }
+
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+            max-width: 500px;
+            padding: 15px;
+        }
+
+        /* تصميم البطاقات */
+        .card {
+            background-color: #fff;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-top: 5px solid #d4af37;
+        }
+
+        h1 {
+            font-size: 22px;
+            margin-bottom: 5px;
+            color: #2c3e50;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 18px;
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* حقول الإدخال */
+        .input-group {
+            margin-bottom: 15px;
+            text-align: right;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+            box-sizing: border-box;
+            font-family: sans-serif;
+        }
+
+        input[type="number"]:focus {
+            border-color: #d4af37;
+            outline: none;
+        }
+
+        /* أزرار الراديو */
+        .conversion-type {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            background: #f9f9f9;
+            padding: 8px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .radio-label {
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        /* الأزرار */
+        button {
+            background-color: #2c3e50;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #34495e;
+        }
+
+        /* النتائج */
+        .result-box {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e8f6e8;
+            border: 1px solid #c3e6cb;
+            border-radius: 6px;
+            display: none;
+            text-align: center;
+        }
+
+        .result-amount {
+            font-size: 28px;
+            font-weight: bold;
+            color: #155724;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .result-label {
+            font-size: 13px;
+            color: #555;
+            margin-top: 5px;
+        }
+
+        /* قسم حاسبة الباقي */
+        .merchant-section input[type="number"] {
+            margin-bottom: 10px;
+        }
+        
+        .merchant-section .result-box {
+            background-color: #fff3cd;
+            border-color: #ffeeba;
+        }
+        
+        .merchant-section .result-amount {
+            color: #856404;
+            font-size: 24px;
+        }
+
+        .change-details {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 10px;
+            text-align: center;
+        }
+        
+        .change-item {
+            background: #fff;
+            padding: 10px;
+            border-radius: 5px;
+            width: 45%;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .change-value {
+            font-size: 20px;
+            font-weight: bold;
+            color: #0056b3;
+        }
+
+        /* --- تنسيق شعار الوكالة (جديد) --- */
+        .agency-footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px dashed #ccc;
+        }
+
+        .agency-footer p {
+            font-size: 12px;
+            color: #888;
+            margin-top: 10px;
+        }
+
+        .logo-container {
+            background: #fff;
+            padding: 15px;
+            border-radius: 10px;
+            display: inline-block;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .agency-logo {
+            max-width: 180px; /* حجم مناسب للشعار */
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+
+        <!-- القسم الأول: المحول الأساسي -->
+        <div class="card">
+            <h1>محول العملة الأساسي</h1>
+            <p class="subtitle">تحويل بين الليرة القديمة والجديدة (حذف صفرين)</p>
+
+            <div class="input-group">
+                <label for="amount">أدخل المبلغ:</label>
+                <input type="number" id="amount" placeholder="0" oninput="convert()">
+            </div>
+
+            <div class="conversion-type">
+                <label class="radio-label">
+                    <input type="radio" name="type" value="old_to_new" checked onchange="convert()"> 
+                     جديدة
+                </label>
+                <label class="radio-label">
+                    <input type="radio" name="type" value="new_to_old" onchange="convert()"> 
+                     قديمة
+                </label>
+            </div>
+
+            <button onclick="convert()">تحويل</button>
+
+            <div class="result-box" id="resultBox">
+                <p class="result-amount" id="finalResult">0</p>
+                <p class="result-label" id="resultLabel">ليرة سورية جديدة</p>
+            </div>
+        </div>
+
+        <!-- القسم الثاني: حاسبة الباقي للتاجر -->
+        <div class="card merchant-section">
+            <h2>🧮 حاسبة الباقي (للتاجر)</h2>
+            <p class="subtitle" style="margin-bottom: 15px;">حساب الباقي بالعملتين القديمة والجديدة</p>
+
+            <div class="input-group">
+                <label for="paid">المبلغ المستلم (ليرة جديدة):</label>
+                <input type="number" id="paid" placeholder="مثال: 50">
+            </div>
+
+            <div class="input-group">
+                <label for="cost">المبلغ المطلوب (ليرة جديدة):</label>
+                <input type="number" id="cost" placeholder="مثال: 25">
+            </div>
+
+            <button onclick="calculateChange()">احسب الباقي</button>
+
+            <div class="result-box" id="changeResultBox">
+                <p style="margin:0 0 10px 0; font-weight:bold;">يجب إرجاع للزبون:</p>
+                
+                <div class="change-details">
+                    <div class="change-item">
+                        <div class="change-value" id="changeNew">0</div>
+                        <div style="font-size:12px; color:#666;">ليرة جديدة</div>
+                    </div>
+                    <div class="change-item">
+                        <div class="change-value" id="changeOld">0</div>
+                        <div style="font-size:12px; color:#666;">ليرة قديمة</div>
+                    </div>
+                </div>
+                <p style="font-size:11px; color:#888; margin-top:10px; margin-bottom:0;">
+                    (يمكنك إعطاء الزبون الباقي بأي من العملتين أو بمزيج منهما)
+                </p>
+            </div>
+        </div>
+
+        <!-- قسم شعار الوكالة (في الأسفل) -->
+        <div class="agency-footer">
+            <div class="logo-container">
+                <!-- قمت بوضع رابط الصورة الذي زودتني به كقيمة افتراضية -->
+                <img src="c:\Users\SAM\OneDrive\سطح المكتب\MONY\Screenshot 2026-03-09 103039.png" alt="Agency Logo" class="agency-logo" id="agencyLogoImage">
+            </div>
+            <p>وكالة SAM  - خدمة المواطن</p>
+        </div>
+
+    </div>
+
+    <script>
+        // دالة التنسيق للأرقام اللاتينية مع الفواصل
+        function formatNumber(num) {
+            return num.toLocaleString('en-US');
+        }
+
+        // دالة المحول الأساسي
+        function convert() {
+            var amountInput = document.getElementById('amount').value;
+            var radios = document.getElementsByName('type');
+            var resultDiv = document.getElementById('resultBox');
+            var resultText = document.getElementById('finalResult');
+            var labelText = document.getElementById('resultLabel');
+
+            if (amountInput === "" || isNaN(amountInput)) {
+                resultDiv.style.display = 'none';
+                return;
+            }
+
+            var amount = parseFloat(amountInput);
+            var result;
+            var conversionType;
+
+            for (var i = 0; i < radios.length; i++) {
+                if (radios[i].checked) {
+                    conversionType = radios[i].value;
+                    break;
+                }
+            }
+
+            if (conversionType === 'old_to_new') {
+                result = amount / 100;
+                resultText.innerText = formatNumber(result);
+                labelText.innerText = "ليرة سورية جديدة";
+            } else {
+                result = amount * 100;
+                resultText.innerText = formatNumber(result);
+                labelText.innerText = "ليرة سورية قديمة";
+            }
+
+            resultDiv.style.display = 'block';
+        }
+
+        // دالة حاسبة الباقي للتاجر
+        function calculateChange() {
+            var paidInput = document.getElementById('paid').value;
+            var costInput = document.getElementById('cost').value;
+            var resultDiv = document.getElementById('changeResultBox');
+            
+            var changeNewSpan = document.getElementById('changeNew');
+            var changeOldSpan = document.getElementById('changeOld');
+
+            if (paidInput === "" || costInput === "" || isNaN(paidInput) || isNaN(costInput)) {
+                alert("الرجاء إدخال المبالغ بشكل صحيح");
+                return;
+            }
+
+            var paid = parseFloat(paidInput);
+            var cost = parseFloat(costInput);
+
+            if (paid < cost) {
+                alert("المبلغ المستلم أقل من المطلوب!");
+                resultDiv.style.display = 'none';
+                return;
+            }
+
+            var change = paid - cost;
+            var changeOld = change * 100;
+
+            changeNewSpan.innerText = formatNumber(change);
+            changeOldSpan.innerText = formatNumber(changeOld);
+            
+            resultDiv.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
