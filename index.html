@@ -150,6 +150,18 @@
             margin-bottom: 10px;
         }
         
+        /* تنسيق جديد لخيار العملة في حاسبة التاجر */
+        .currency-option {
+            display: flex;
+            gap: 10px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            background: #f0f0f0;
+            padding: 8px;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
         .merchant-section .result-box {
             background-color: #fff3cd;
             border-color: #ffeeba;
@@ -181,7 +193,7 @@
             color: #0056b3;
         }
 
-        /* --- تنسيق شعار الوكالة (جديد) --- */
+        /* --- تنسيق شعار الوكالة --- */
         .agency-footer {
             text-align: center;
             margin-top: 30px;
@@ -204,7 +216,7 @@
         }
 
         .agency-logo {
-            max-width: 180px; /* حجم مناسب للشعار */
+            max-width: 180px; 
             height: auto;
             display: block;
             margin: 0 auto;
@@ -256,8 +268,20 @@
             </div>
 
             <div class="input-group">
-                <label for="cost">المبلغ المطلوب (ليرة جديدة):</label>
+                <label for="cost">المبلغ المطلوب:</label>
                 <input type="number" id="cost" placeholder="مثال: 25">
+                
+                <!-- خيار جديد لاختيار نوع عملة المبلغ المطلوب -->
+                <div class="currency-option">
+                    <label class="radio-label">
+                        <input type="radio" name="costCurrency" value="new" checked> 
+                        ليرة جديدة
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="costCurrency" value="old"> 
+                        ليرة قديمة
+                    </label>
+                </div>
             </div>
 
             <button onclick="calculateChange()">احسب الباقي</button>
@@ -281,13 +305,12 @@
             </div>
         </div>
 
-        <!-- قسم شعار الوكالة (في الأسفل) -->
+        <!-- قسم شعار الوكالة -->
         <div class="agency-footer">
             <div class="logo-container">
-                <!-- قمت بوضع رابط الصورة الذي زودتني به كقيمة افتراضية -->
                 <img src="Screenshot 2026-03-09 103039.png" class="agency-logo" id="agencyLogoImage">
             </div>
-            <p>وكالة SAM  - خدمة المواطن</p>
+            <p>وكالة SAM - خدمة المواطن</p>
         </div>
 
     </div>
@@ -335,7 +358,7 @@
             resultDiv.style.display = 'block';
         }
 
-        // دالة حاسبة الباقي للتاجر
+        // دالة حاسبة الباقي للتاجر (محدثة)
         function calculateChange() {
             var paidInput = document.getElementById('paid').value;
             var costInput = document.getElementById('cost').value;
@@ -349,8 +372,23 @@
                 return;
             }
 
-            var paid = parseFloat(paidInput);
-            var cost = parseFloat(costInput);
+            var paid = parseFloat(paidInput); // المبلغ المستلم (ليرة جديدة)
+            var cost = parseFloat(costInput); // المبلغ المطلوب
+            
+            // معرفة نوع عملة المبلغ المطلوب
+            var costCurrencyRadios = document.getElementsByName('costCurrency');
+            var costType;
+            for (var i = 0; i < costCurrencyRadios.length; i++) {
+                if (costCurrencyRadios[i].checked) {
+                    costType = costCurrencyRadios[i].value;
+                    break;
+                }
+            }
+
+            // تحويل المبلغ المطلوب إلى ليرة جديدة إذا كان بالقديمة
+            if (costType === 'old') {
+                cost = cost / 100;
+            }
 
             if (paid < cost) {
                 alert("المبلغ المستلم أقل من المطلوب!");
@@ -358,8 +396,8 @@
                 return;
             }
 
-            var change = paid - cost;
-            var changeOld = change * 100;
+            var change = paid - cost; // الباقي بالليرة الجديدة
+            var changeOld = change * 100; // الباقي بالليرة القديمة
 
             changeNewSpan.innerText = formatNumber(change);
             changeOldSpan.innerText = formatNumber(changeOld);
@@ -368,5 +406,4 @@
         }
     </script>
 </body>
-
 </html>
